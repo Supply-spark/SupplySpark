@@ -1351,6 +1351,163 @@
     section h3 {
       text-align: center;
     }
+
+    /* The Problem: placed immediately before Our Impact */
+    #problem {
+      max-width: 100%;
+      background: #eff6ff;
+      padding: 70px 20px;
+    }
+    #problem .problem-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .problem-intro {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      color: #475569;
+      font-size: 17px;
+    }
+    .problem-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin: 34px 0;
+    }
+    .problem-stat {
+      background: white;
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+      border-top: 4px solid var(--yellow);
+    }
+    .problem-stat:nth-child(2) { border-top-color: var(--pink); }
+    .problem-stat:nth-child(3) { border-top-color: var(--teal); }
+    .problem-stat .figure {
+      display: block;
+      color: var(--ink);
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+    .problem-stat p {
+      color: #475569;
+      font-size: 15px;
+      margin: 0 auto 12px;
+    }
+    .problem-stat .source {
+      color: #64748b;
+      font-size: 12px;
+      margin: 0;
+    }
+    .problem-solution {
+      max-width: 850px;
+      margin: 28px auto 0;
+      font-size: 17px;
+      color: #334155;
+    }
+
+    /* Large, accessible impact photo carousel */
+    .impact-carousel {
+      max-width: 1180px;
+      margin: 42px auto 0;
+    }
+    .carousel-stage {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #111827;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.18);
+    }
+    .carousel-slide {
+      display: none;
+      position: relative;
+      min-height: 360px;
+    }
+    .carousel-slide.active { display: block; }
+    .carousel-slide img {
+      display: block;
+      width: 100%;
+      height: clamp(320px, 58vw, 620px);
+      object-fit: cover;
+      object-position: center 35%;
+    }
+    .carousel-caption {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 70px 28px 26px;
+      color: white;
+      text-align: left;
+      background: linear-gradient(transparent, rgba(17,24,39,0.88));
+    }
+    .carousel-caption h3 {
+      color: white;
+      margin: 0 0 4px;
+      font-size: clamp(21px, 3vw, 30px);
+    }
+    .carousel-caption p { color: #e2e8f0; margin: 0; }
+    .carousel-arrow {
+      position: absolute;
+      z-index: 2;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 50%;
+      background: rgba(17,24,39,0.62);
+      color: white;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .carousel-arrow:hover { background: var(--ink); }
+    .carousel-arrow.prev { left: 18px; }
+    .carousel-arrow.next { right: 18px; }
+    .carousel-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .carousel-dots { display: flex; gap: 10px; align-items: center; }
+    .carousel-dot {
+      width: 11px;
+      height: 11px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #cbd5e1;
+      cursor: pointer;
+    }
+    .carousel-dot[aria-current="true"] { background: var(--pink); transform: scale(1.25); }
+    .carousel-pause {
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      background: white;
+      color: var(--ink);
+      padding: 7px 14px;
+      font: 600 13px 'Work Sans', Arial, sans-serif;
+      cursor: pointer;
+    }
+    .carousel-arrow:focus-visible, .carousel-dot:focus-visible,
+    .carousel-pause:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+    @media (max-width: 800px) {
+      .problem-stats { grid-template-columns: 1fr; }
+      .problem-stat { padding: 24px 20px; }
+      .carousel-slide img { height: 420px; }
+      .carousel-arrow { width: 42px; height: 42px; }
+      .carousel-arrow.prev { left: 10px; }
+      .carousel-arrow.next { right: 10px; }
+      .carousel-caption { padding: 60px 20px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-slide, .carousel-dot { transition: none !important; }
+    }
+
   </style>
 </head>
 
@@ -1610,59 +1767,83 @@
     </div>
   </section>
 
+
+  <section id="problem" aria-labelledby="problem-heading">
+    <div class="problem-inner reveal">
+      <h2 id="problem-heading">The <span style="color: var(--coral);">Problem</span></h2>
+      <p class="problem-intro">
+        Foster youth often face educational disruption while navigating changes in
+        homes, schools, and support systems. These challenges can make it harder
+        to stay connected to learning and reach important milestones.
+      </p>
+      <div class="problem-stats">
+        <article class="problem-stat">
+          <span class="figure">68% vs. 88%</span>
+          <p>About 68% of foster youth graduate high school, compared with about 88% statewide.</p>
+          <p class="source">Source: [Add source]</p>
+        </article>
+        <article class="problem-stat">
+          <span class="figure">10% vs. 60%</span>
+          <p>About 10% of foster youth graduate college, compared with about 60%.</p>
+          <p class="source">Source: [Add source]</p>
+        </article>
+        <article class="problem-stat">
+          <span class="figure">2× a year</span>
+          <p>Foster youth change schools about two times a year on average.</p>
+          <p class="source">Source: [Add source]</p>
+        </article>
+      </div>
+      <p class="problem-solution">
+        SupplySpark helps students stay prepared and focused on school by providing
+        backpacks and essential school supplies they can take with them. A reliable
+        supply kit helps students feel ready to learn, even when other parts of life
+        are changing.
+      </p>
+    </div>
+  </section>
+
   <section id="impact">
     <div class="reveal">
       <div class="impact-inner">
         <h2 class="impact-heading">Our <span class="accent">Impact</span></h2>
 
-        <div class="impact-bars">
-          <div class="impact-bar drop-reveal">
-            <div class="impact-bar-photo">
-              <img src="impact-photo.png" alt="First Donation">
-            </div>
-            <div class="impact-bar-text">
-              <h3>Bithiah's Family Services</h3>
-              <p>Delivered 24 Supply Kits</p>
-            </div>
-          </div>
 
-          <div class="impact-bar drop-reveal">
-            <div class="impact-bar-photo">
-              <img src="delivery-photo.png" alt="Second Donation" style="object-position: center 25%;">
-            </div>
-            <div class="impact-bar-text">
-              <h3>Life Steps Foundation</h3>
-              <p>Delivered 7 Supply Kits</p>
-            </div>
+        <div class="impact-carousel" id="impactCarousel" aria-roledescription="carousel" aria-label="SupplySpark impact stories">
+          <div class="carousel-stage" aria-live="polite">
+            <article class="carousel-slide active" aria-hidden="false">
+              <img src="impact-photo.png" alt="SupplySpark volunteers and community members during the Bithiah's Family Services supply kit donation" loading="lazy">
+              <div class="carousel-caption"><h3>Bithiah's Family Services</h3><p>Delivered 24 Supply Kits</p></div>
+            </article>
+            <article class="carousel-slide" aria-hidden="true">
+              <img src="delivery-photo.png" alt="SupplySpark school supply kit delivery for Life Steps Foundation" loading="lazy">
+              <div class="carousel-caption"><h3>Life Steps Foundation</h3><p>Delivered 7 Supply Kits</p></div>
+            </article>
+            <article class="carousel-slide" aria-hidden="true">
+              <img src="impact-photo3.jpeg" alt="SupplySpark team supporting students through a donation to Serenity Kids" loading="lazy">
+              <div class="carousel-caption"><h3>Serenity Kids</h3><p>Delivered 65 Supply Kits</p></div>
+            </article>
+            <article class="carousel-slide" aria-hidden="true">
+              <img src="avant-garde-photo.jpg" alt="SupplySpark supply kit donation for Avant-Garde Foster Family Agency" loading="lazy">
+              <div class="carousel-caption"><h3>Avant-Garde Foster Family Agency</h3><p>Delivered 45 Supply Kits</p></div>
+            </article>
+            <article class="carousel-slide" aria-hidden="true">
+              <img src="TrinityYouthServices.jpeg" alt="SupplySpark school supply kit donation for Trinity Youth Services" loading="lazy">
+              <div class="carousel-caption"><h3>Trinity Youth Services</h3><p>Delivered 63 kits</p></div>
+            </article>
+            <button class="carousel-arrow prev" type="button" aria-label="Previous photo">&#8249;</button>
+            <button class="carousel-arrow next" type="button" aria-label="Next photo">&#8250;</button>
           </div>
-
-          <div class="impact-bar drop-reveal">
-            <div class="impact-bar-photo">
-              <img src="impact-photo3.jpeg" alt="Third Donation">
+          <div class="carousel-controls">
+            <div class="carousel-dots" aria-label="Choose a photo">
+              <button class="carousel-dot" type="button" aria-label="Show photo 1" aria-current="true"></button>
+              <button class="carousel-dot" type="button" aria-label="Show photo 2" aria-current="false"></button>
+              <button class="carousel-dot" type="button" aria-label="Show photo 3" aria-current="false"></button>
+              <button class="carousel-dot" type="button" aria-label="Show photo 4" aria-current="false"></button>
+              <button class="carousel-dot" type="button" aria-label="Show photo 5" aria-current="false"></button>
             </div>
-            <div class="impact-bar-text">
-              <h3>Serenity Kids</h3>
-              <p>Delivered 65 Supply Kits</p>
-            </div>
+            <button class="carousel-pause" type="button" aria-pressed="false">Pause</button>
           </div>
-          <div class="impact-bar drop-reveal">
-            <div class="impact-bar-photo">
-              <img src="avant-garde-photo.jpg" alt="Avant-Garde Foster Family Agency">
-            </div>
-            <div class="impact-bar-text">
-              <h3>Avant-Garde Foster Family Agency</h3>
-              <p>Delivered 45 Supply Kits</p>
-            </div>
         </div>
-          <div class="impact-bar drop-reveal">
-            <div class="impact-bar-photo">
-              <img src="TrinityYouthServices.jpeg" alt="Trinity Youth Services">
-            </div>
-            <div class="impact-bar-text">
-              <h3>Trinity Youth Services</h3>
-              <p>Delivered 63 kits</p>
-            </div>
-          </div>
       </div>
     </div>
   </section>
@@ -1674,7 +1855,7 @@
       <div class="sponsor-card">
         <img
           class="sponsor-logo"
-          src="Jane_Goodall.png"
+          src="Jane_Goodalls_Roots_and_Shoots.png"
           alt="Jane Goodall's Roots & Shoots"
         >
         <div class="sponsor-copy">
@@ -1843,6 +2024,68 @@
   </footer>
 
   <script>
+
+    // Impact photo carousel: auto-advances, pauses on hover/focus, and supports touch/mobile controls.
+    (() => {
+      const root = document.getElementById('impactCarousel');
+      if (!root) return;
+      const slides = Array.from(root.querySelectorAll('.carousel-slide'));
+      const dots = Array.from(root.querySelectorAll('.carousel-dot'));
+      const previous = root.querySelector('.carousel-arrow.prev');
+      const next = root.querySelector('.carousel-arrow.next');
+      const pauseButton = root.querySelector('.carousel-pause');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let current = 0;
+      let paused = reducedMotion;
+      let timer = null;
+
+      function show(index) {
+        current = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === current;
+          slide.classList.toggle('active', active);
+          slide.setAttribute('aria-hidden', String(!active));
+        });
+        dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === current)));
+      }
+      function stop() {
+        if (timer) window.clearInterval(timer);
+        timer = null;
+      }
+      function start() {
+        stop();
+        if (!paused) timer = window.setInterval(() => show(current + 1), 5000);
+      }
+      function setPaused(value) {
+        paused = value;
+        pauseButton.textContent = paused ? 'Play' : 'Pause';
+        pauseButton.setAttribute('aria-pressed', String(paused));
+        start();
+      }
+
+      previous.addEventListener('click', () => { show(current - 1); start(); });
+      next.addEventListener('click', () => { show(current + 1); start(); });
+      dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
+      pauseButton.addEventListener('click', () => setPaused(!paused));
+      root.addEventListener('mouseenter', stop);
+      root.addEventListener('mouseleave', start);
+      root.addEventListener('focusin', stop);
+      root.addEventListener('focusout', (event) => {
+        if (!root.contains(event.relatedTarget)) start();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stop();
+        else start();
+      });
+      show(0);
+      if (paused) {
+        pauseButton.textContent = 'Play';
+        pauseButton.setAttribute('aria-pressed', 'true');
+      } else {
+        start();
+      }
+    })();
+
     // Email forms — build mailto only on submit, no external network calls
     function setupMailForm(formId, subject) {
       const form = document.getElementById(formId);
